@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nebula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   THEME VARIABLES
+══════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg:          #f7f7fa;
+  --surface:     #ffffff;
+  --surface2:    #f0f0f5;
+  --surface3:    #e8e8ef;
+  --border:      #e0e0ea;
+  --text:        #0c0c14;
+  --text2:       #44445a;
+  --muted:       #9090a8;
+  --muted2:      #d0d0e0;
+  --accent:      #5b5ef4;
+  --accent2:     #9b7ff7;
+  --accent-rgb:  91,94,244;
+  --glow:        rgba(91,94,244,0.10);
+  --danger:      #ef4444;
+  --success:     #22c55e;
+  --shadow:      0 2px 16px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg:   0 8px 40px rgba(0,0,0,0.12);
+  --ring:        linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);
+  --sidebar-bg:  #ffffff;
+}
+[data-theme="dark"] {
+  --bg:          #000000;
+  --surface:     #0c0c0c;
+  --surface2:    #151515;
+  --surface3:    #1e1e1e;
+  --border:      #272727;
+  --text:        #f2f2f5;
+  --text2:       #9898b0;
+  --muted:       #484860;
+  --muted2:      #222230;
+  --accent:      #7b7dff;
+  --accent2:     #b48aff;
+  --accent-rgb:  123,125,255;
+  --glow:        rgba(123,125,255,0.13);
+  --danger:      #f87171;
+  --success:     #4ade80;
+  --shadow:      0 2px 20px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 48px rgba(0,0,0,0.7);
+  --ring:        linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);
+  --sidebar-bg:  #0c0c0c;
+}
+[data-theme="gray"] {
+  --bg:          #0f0f12;
+  --surface:     #17171c;
+  --surface2:    #1f1f25;
+  --surface3:    #27272f;
+  --border:      #2e2e38;
+  --text:        #eeeef4;
+  --text2:       #9494ac;
+  --muted:       #484858;
+  --muted2:      #222230;
+  --accent:      #5eead4;
+  --accent2:     #2dd4bf;
+  --accent-rgb:  94,234,212;
+  --glow:        rgba(94,234,212,0.10);
+  --danger:      #f87171;
+  --success:     #5eead4;
+  --shadow:      0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 48px rgba(0,0,0,0.7);
+  --ring:        linear-gradient(135deg,#5eead4,#3b82f6,#8b5cf6);
+  --sidebar-bg:  #17171c;
+}
+[data-theme="purple"] {
+  --bg:          #060310;
+  --surface:     #0d0819;
+  --surface2:    #150e27;
+  --surface3:    #1d1435;
+  --border:      #2c1f50;
+  --text:        #f0edff;
+  --text2:       #9b88cc;
+  --muted:       #4a3d70;
+  --muted2:      #1a1130;
+  --accent:      #c084fc;
+  --accent2:     #e879f9;
+  --accent-rgb:  192,132,252;
+  --glow:        rgba(192,132,252,0.13);
+  --danger:      #f87171;
+  --success:     #a3e635;
+  --shadow:      0 4px 32px rgba(80,20,180,0.25);
+  --shadow-lg:   0 8px 56px rgba(80,20,180,0.4);
+  --ring:        linear-gradient(135deg,#f472b6,#c084fc,#818cf8);
+  --sidebar-bg:  #0d0819;
+}
+[data-theme="blue"] {
+  --bg:          #020810;
+  --surface:     #060e1e;
+  --surface2:    #0a1628;
+  --surface3:    #0f1e36;
+  --border:      #162848;
+  --text:        #e8f1ff;
+  --text2:       #7898c8;
+  --muted:       #2c4468;
+  --muted2:      #0a1628;
+  --accent:      #38bdf8;
+  --accent2:     #7dd3fc;
+  --accent-rgb:  56,189,248;
+  --glow:        rgba(56,189,248,0.12);
+  --danger:      #f87171;
+  --success:     #34d399;
+  --shadow:      0 4px 32px rgba(5,30,90,0.4);
+  --shadow-lg:   0 8px 56px rgba(5,30,90,0.6);
+  --ring:        linear-gradient(135deg,#38bdf8,#818cf8,#c084fc);
+  --sidebar-bg:  #060e1e;
+}
+
+/* ═══════════════════════════════════════════
+   BASE
+══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+  transition: background .35s ease, color .35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea { font-family: inherit; }
+img { display: block; }
+a { color: var(--accent); text-decoration: none; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════ */
+.app { display: flex; max-width: 1280px; margin: 0 auto; min-height: 100vh; }
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════════════ */
+.sidebar {
+  width: 270px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 20px 14px 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  transition: background .35s, border-color .35s;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 10px 10px;
+  margin-bottom: 22px;
+}
+.logo-mark {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: white; flex-shrink: 0;
+  box-shadow: 0 6px 20px var(--glow);
+}
+.logo-text {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px; font-weight: 900;
+  color: var(--text);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.nav-label {
+  font-size: 10px; font-weight: 800;
+  letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--muted); padding: 12px 12px 5px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 13px;
+  padding: 11px 13px; border-radius: 13px;
+  cursor: pointer; font-size: 14.5px; font-weight: 600;
+  color: var(--text2); transition: all .18s;
+  border: none; background: none; width: 100%; text-align: left;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--glow); color: var(--accent); }
+.nav-item svg { width: 19px; height: 19px; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--accent); color: white;
+  font-size: 11px; font-weight: 800;
+  border-radius: 99px; padding: 1px 7px; min-width: 20px; text-align: center;
+}
+
+/* Theme Picker */
+.theme-section {
+  margin: 8px 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+}
+.theme-sec-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 12px;
+}
+.theme-sec-label svg { width: 13px; height: 13px; }
+.theme-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; }
+.t-dot {
+  width: 100%; aspect-ratio: 1;
+  border-radius: 50%; cursor: pointer;
+  border: 2.5px solid transparent;
+  transition: all .2s; position: relative;
+}
+.t-dot:hover { transform: scale(1.18); }
+.t-dot.on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+.t-dot[data-t="light"]  { background: radial-gradient(circle at 30% 30%, #fff, #c8c8e8); }
+.t-dot[data-t="dark"]   { background: radial-gradient(circle at 30% 30%, #303030, #000); }
+.t-dot[data-t="gray"]   { background: radial-gradient(circle at 30% 30%, #3a3a46, #0f0f12); }
+.t-dot[data-t="purple"] { background: radial-gradient(circle at 30% 30%, #4a1f8a, #060310); }
+.t-dot[data-t="blue"]   { background: radial-gradient(circle at 30% 30%, #1456b8, #020810); }
+.t-names {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  gap: 8px; margin-top: 6px;
+  font-size: 9.5px; font-weight: 700; text-align: center;
+  color: var(--muted); letter-spacing: 0.3px;
+}
+
+/* Sidebar User Card */
+.sidebar-user {
+  margin-top: auto;
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 13px; border-radius: 15px;
+  background: var(--surface2); border: 1px solid var(--border);
+  cursor: pointer; transition: all .2s;
+}
+.sidebar-user:hover { border-color: var(--accent); }
+.sidebar-user-av { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: var(--muted2); flex-shrink: 0; }
+.sidebar-user-av img { width: 100%; height: 100%; object-fit: cover; }
+.sidebar-user-info { flex: 1; min-width: 0; }
+.sidebar-user-name { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidebar-user-handle { font-size: 12px; color: var(--muted); }
+.divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+/* ═══════════════════════════════════════════
+   MAIN AREA
+══════════════════════════════════════════════ */
+.main {
+  flex: 1; min-width: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  transition: background .35s, border-color .35s;
+}
+.page { display: none; }
+.page.active { display: block; }
+
+/* Feed Header */
+.feed-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 15px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(20px);
+  transition: background .35s, border-color .35s;
+}
+.feed-header-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 900;
+  color: var(--text); letter-spacing: -0.5px;
+}
+.icon-btn {
+  background: none; border: none;
+  color: var(--muted); cursor: pointer;
+  padding: 7px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .18s;
+}
+.icon-btn:hover { background: var(--surface2); color: var(--text); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* Feed Tabs */
+.feed-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.f-tab {
+  flex: 1; padding: 13px 10px;
+  text-align: center; font-size: 13.5px; font-weight: 700;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition: all .18s;
+  background: none; border-top: none; border-left: none; border-right: none;
+  letter-spacing: 0.2px;
+}
+.f-tab:hover { color: var(--text); background: var(--surface2); }
+.f-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ═══════════════════════════════════════════
+   STORIES ROW
+══════════════════════════════════════════════ */
+.stories-row {
+  display: flex; gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--surface);
+}
+.stories-row::-webkit-scrollbar { display: none; }
+.story-item {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+  cursor: pointer; flex-shrink: 0;
+}
+.story-ring {
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  background: var(--ring);
+  padding: 2.5px;
+  transition: transform .2s;
+}
+.story-ring:hover { transform: scale(1.07); }
+.story-ring.unseen { background: var(--ring); }
+.story-ring.seen { background: var(--muted2); }
+.story-inner {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid var(--surface);
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+}
+.story-inner img { width: 100%; height: 100%; object-fit: cover; }
+.story-add {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: var(--accent); font-weight: 300;
+  border: 2px dashed var(--border);
+}
+.story-name {
+  font-size: 11.5px; font-weight: 600;
+  color: var(--text2); text-align: center;
+  max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.story-name.me { color: var(--accent); }
+
+/* ═══════════════════════════════════════════
+   COMPOSE BOX
+══════════════════════════════════════════════ */
+.compose {
+  display: flex; gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  transition: background .35s;
+}
+.compose-av {
+  width: 46px; height: 46px;
+  border-radius: 50%; overflow: hidden;
+  background: var(--muted2); flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+.compose-av img { width: 100%; height: 100%; object-fit: cover; }
+.compose-body { flex: 1; min-width: 0; }
+.compose-ta {
+  width: 100%; background: transparent;
+  border: none; outline: none;
+  color: var(--text); font-size: 17px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 400; resize: none;
+  min-height: 68px; line-height: 1.6;
+  caret-color: var(--accent);
+}
+.compose-ta::placeholder { color: var(--muted2); }
+.char-count {
+  font-size: 11.5px; color: var(--muted);
+  text-align: right; margin-top: 3px;
+}
+.char-count.warn { color: #f59e0b; }
+.char-count.over { color: var(--danger); }
+.compose-preview {
+  display: none; position: relative;
+  margin: 10px 0;
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.compose-preview img,
+.compose-preview video {
+  width: 100%; max-height: 260px;
+  object-fit: cover; display: block;
+}
+.rm-media {
+  position: absolute; top: 9px; right: 9px;
+  background: rgba(0,0,0,.65); color: white;
+  border: none; border-radius: 50%;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; backdrop-filter: blur(6px);
+  transition: background .18s;
+}
+.rm-media:hover { background: var(--danger); }
+.compose-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 12px; border-top: 1px solid var(--border); margin-top: 12px;
+}
+.compose-tools { display: flex; gap: 2px; }
+.tool-btn {
+  background: none; border: none;
+  color: var(--muted); cursor: pointer;
+  padding: 8px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .18s;
+}
+.tool-btn:hover { background: var(--surface2); color: var(--accent); }
+.tool-btn svg { width: 18px; height: 18px; }
+input[type="file"] { display: none; }
+.post-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white; border: none;
+  border-radius: 99px; padding: 9px 22px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700; font-size: 14px;
+  cursor: pointer; transition: all .2s;
+  box-shadow: 0 4px 16px var(--glow);
+  letter-spacing: 0.3px;
+}
+.post-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--glow); }
+.post-btn:active { transform: translateY(0); }
+.post-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ═══════════════════════════════════════════
+   POST CARD
+══════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.post {
+  display: flex; gap: 13px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  transition: background .15s;
+  animation: fadeUp .3s ease both;
+}
+.post:hover { background: var(--surface); }
+.post-av {
+  width: 46px; height: 46px;
+  border-radius: 50%; overflow: hidden;
+  background: var(--muted2); flex-shrink: 0;
+  border: 2px solid var(--border);
+  transition: border-color .18s;
+}
+.post:hover .post-av { border-color: var(--accent); }
+.post-av img { width: 100%; height: 100%; object-fit: cover; }
+.post-body { flex: 1; min-width: 0; }
+.post-header {
+  display: flex; align-items: center;
+  gap: 6px; margin-bottom: 5px; flex-wrap: wrap;
+}
+.post-name {
+  font-family: 'Fraunces', serif;
+  font-size: 15.5px; font-weight: 700;
+  color: var(--text); letter-spacing: -0.2px;
+}
+.post-handle { font-size: 13px; color: var(--muted); }
+.post-dot { font-size: 12px; color: var(--muted2); }
+.post-time { font-size: 12.5px; color: var(--muted); }
+.post-more {
+  margin-left: auto; background: none; border: none;
+  color: var(--muted); cursor: pointer;
+  padding: 3px 6px; border-radius: 8px;
+  display: flex; align-items: center;
+  transition: all .15s;
+}
+.post-more:hover { background: var(--surface2); color: var(--text); }
+.post-more svg { width: 15px; height: 15px; }
+.post-text {
+  font-size: 15px; line-height: 1.7;
+  color: var(--text2); word-break: break-word;
+  margin-bottom: 11px; white-space: pre-wrap;
+}
+.post-media {
+  border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--border); margin-bottom: 12px;
+}
+.post-media img {
+  width: 100%; max-height: 460px;
+  object-fit: cover; display: block;
+  transition: transform .4s ease;
+}
+.post-media:hover img { transform: scale(1.015); }
+.post-media video { width: 100%; max-height: 460px; display: block; }
+.post-footer { display: flex; gap: 2px; }
+.action-btn {
+  background: none; border: none;
+  color: var(--muted); font-size: 13px;
+  font-family: 'Manrope', sans-serif; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 99px;
+  transition: all .18s;
+}
+.action-btn:hover { color: var(--accent); background: var(--glow); }
+.action-btn.liked { color: var(--danger); }
+.action-btn.liked:hover { background: rgba(239,68,68,.1); }
+.action-btn svg { width: 16px; height: 16px; }
+
+/* ═══════════════════════════════════════════
+   EXPLORE PAGE
+══════════════════════════════════════════════ */
+.explore-search-wrap {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.search-box {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 11px 16px;
+  transition: border-color .2s;
+}
+.search-box:focus-within { border-color: var(--accent); }
+.search-box svg { color: var(--muted); width: 16px; height: 16px; flex-shrink: 0; }
+.search-input {
+  background: none; border: none; outline: none;
+  color: var(--text); font-size: 14.5px;
+  font-family: 'Manrope', sans-serif; width: 100%;
+}
+.search-input::placeholder { color: var(--muted); }
+.explore-tabs {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: none;
+  background: var(--surface);
+  padding: 0 22px;
+}
+.explore-tabs::-webkit-scrollbar { display: none; }
+.e-tab {
+  padding: 11px 16px; white-space: nowrap;
+  font-size: 13px; font-weight: 700;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition: all .18s; border-top: none; border-left: none; border-right: none;
+  background: none;
+}
+.e-tab:hover { color: var(--text); }
+.e-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+/* Masonry Grid */
+.explore-grid {
+  padding: 16px 22px;
+  columns: 2; column-gap: 12px;
+}
+.grid-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  border-radius: 16px; overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer; transition: all .2s;
+  box-shadow: var(--shadow);
+}
+.grid-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.grid-item img {
+  width: 100%; display: block;
+  object-fit: cover;
+}
+.grid-item-info {
+  padding: 10px 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.grid-item-av {
+  width: 26px; height: 26px;
+  border-radius: 50%; overflow: hidden; background: var(--muted2);
+}
+.grid-item-av img { width: 100%; height: 100%; object-fit: cover; }
+.grid-item-name { font-size: 12px; font-weight: 600; color: var(--text2); }
+.grid-text-card {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 16px;
+  cursor: pointer; transition: all .2s;
+  box-shadow: var(--shadow);
+}
+.grid-text-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.grid-text-content { font-size: 13.5px; line-height: 1.65; color: var(--text2); margin-bottom: 10px; font-style: italic; }
+.grid-text-author { display: flex; align-items: center; gap: 8px; }
+.grid-text-av { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--muted2); }
+.grid-text-av img { width: 100%; height: 100%; object-fit: cover; }
+.grid-text-name { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* ═══════════════════════════════════════════
+   PROFILE PAGE
+══════════════════════════════════════════════ */
+.profile-banner {
+  height: 180px;
+  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.profile-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--glow), transparent);
+}
+.profile-banner img.banner-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.banner-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 13px; font-weight: 700;
+  opacity: 0; transition: all .2s;
+  backdrop-filter: blur(0px);
+  gap: 6px;
+}
+.banner-overlay svg { width: 18px; height: 18px; }
+.profile-banner:hover .banner-overlay {
+  opacity: 1; background: rgba(0,0,0,.35); backdrop-filter: blur(4px);
+}
+.banner-hint {
+  position: absolute; bottom: 10px; right: 12px;
+  background: rgba(0,0,0,.5); color: white;
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 99px;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.profile-info-section {
+  padding: 0 24px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.profile-av-row {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -36px; margin-bottom: 14px;
+}
+.profile-av-wrap {
+  position: relative; width: 80px; height: 80px;
+}
+.profile-av {
+  width: 80px; height: 80px; border-radius: 50%;
+  overflow: hidden; border: 4px solid var(--surface);
+  background: var(--muted2); cursor: pointer;
+  transition: all .2s;
+}
+.profile-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-av:hover::after {
+  content: '📷';
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; border-radius: 50%;
+}
+.av-edit-badge {
+  position: absolute; bottom: 2px; right: 2px;
+  width: 24px; height: 24px;
+  background: var(--accent); border-radius: 50%;
+  border: 2px solid var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .18s;
+}
+.av-edit-badge svg { width: 12px; height: 12px; color: white; }
+.av-edit-badge:hover { background: var(--accent2); transform: scale(1.1); }
+.edit-profile-btn {
+  background: none; border: 1.5px solid var(--border);
+  color: var(--text); font-family: 'Manrope', sans-serif;
+  font-size: 13.5px; font-weight: 700;
+  padding: 8px 18px; border-radius: 99px;
+  cursor: pointer; transition: all .18s;
+  margin-bottom: 6px;
+}
+.edit-profile-btn:hover { border-color: var(--accent); color: var(--accent); }
+.profile-name-row { margin-bottom: 2px; }
+.profile-display-name {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 900;
+  color: var(--text); letter-spacing: -0.5px;
+}
+.profile-handle { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.profile-bio {
+  font-size: 14.5px; line-height: 1.65;
+  color: var(--text2); margin-bottom: 12px;
+}
+.profile-tags {
+  display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px;
+}
+.profile-tag {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--accent); font-size: 12.5px; font-weight: 600;
+  padding: 4px 12px; border-radius: 99px;
+}
+.profile-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.profile-meta-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 13px; color: var(--muted);
+}
+.profile-meta-item svg { width: 13px; height: 13px; }
+.profile-stats { display: flex; gap: 24px; }
+.p-stat { font-size: 14px; color: var(--muted); }
+.p-stat strong { color: var(--text); font-weight: 800; font-size: 16px; }
+
+/* Profile photo grid */
+.photos-section { padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 800;
+  color: var(--text); letter-spacing: -0.3px;
+}
+.section-more {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  cursor: pointer; background: none; border: none;
+}
+.section-more svg { width: 14px; height: 14px; }
+.photos-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+}
+.photo-thumb {
+  aspect-ratio: 1; border-radius: 12px;
+  overflow: hidden; background: var(--surface2);
+  cursor: pointer; transition: all .2s;
+  position: relative;
+}
+.photo-thumb:hover { transform: scale(1.03); }
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.photo-thumb-more {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 18px; font-weight: 800;
+  border-radius: 12px;
+}
+
+/* ═══════════════════════════════════════════
+   RIGHT PANEL
+══════════════════════════════════════════════ */
+.right-panel {
+  width: 310px; flex-shrink: 0;
+  padding: 20px 14px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--sidebar-bg);
+  transition: background .35s;
+  overflow-y: auto;
+  max-height: 100vh;
+  position: sticky; top: 0;
+}
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: background .35s, border-color .35s;
+}
+.panel-card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 16px; font-weight: 800;
+  color: var(--text); padding: 15px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.3px;
+}
+/* Trending */
+.trend-item {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .15s;
+}
+.trend-item:last-child { border-bottom: none; }
+.trend-item:hover { background: var(--surface2); }
+.trend-cat { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; }
+.trend-tag { font-size: 14.5px; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
+.trend-count { font-size: 12px; color: var(--muted); margin-top: 1px; }
+/* Who to Follow */
+.follow-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background .15s; cursor: pointer;
+}
+.follow-item:last-child { border-bottom: none; }
+.follow-item:hover { background: var(--surface2); }
+.follow-av { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--muted2); flex-shrink: 0; }
+.follow-av img { width: 100%; height: 100%; object-fit: cover; }
+.follow-info { flex: 1; min-width: 0; }
+.follow-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.follow-handle { font-size: 12px; color: var(--muted); }
+.follow-btn {
+  background: var(--glow); border: 1.5px solid var(--accent);
+  color: var(--accent); font-size: 12px; font-weight: 700;
+  padding: 5px 14px; border-radius: 99px; cursor: pointer;
+  transition: all .18s; font-family: 'Manrope', sans-serif;
+}
+.follow-btn:hover { background: var(--accent); color: white; }
+
+/* ═══════════════════════════════════════════
+   AUTH MODAL
+══════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(12px);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeUp .22s ease;
+}
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 36px 32px;
+  width: 100%; max-width: 440px;
+  box-shadow: var(--shadow-lg);
+  transition: background .35s, border-color .35s;
+}
+.modal-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 30px; font-weight: 900;
+  color: var(--text); text-align: center;
+  margin-bottom: 6px; letter-spacing: -1px;
+}
+.modal-tagline {
+  text-align: center; color: var(--muted);
+  font-size: 14px; margin-bottom: 28px;
+}
+.modal-tabs {
+  display: flex; background: var(--surface2);
+  border-radius: 12px; padding: 4px; gap: 4px;
+  margin-bottom: 24px; border: 1px solid var(--border);
+}
+.modal-tab {
+  flex: 1; padding: 9px;
+  text-align: center; font-size: 13.5px; font-weight: 700;
+  border-radius: 9px; cursor: pointer;
+  color: var(--muted); background: none; border: none;
+  transition: all .18s; font-family: 'Manrope', sans-serif;
+}
+.modal-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block; font-size: 11px; font-weight: 800;
+  color: var(--muted); margin-bottom: 7px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.form-input {
+  width: 100%;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  color: var(--text); font-family: 'Manrope', sans-serif;
+  font-size: 15px; padding: 11px 14px;
+  border-radius: 12px; outline: none;
+  transition: border-color .18s;
+}
+.form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+.form-input::placeholder { color: var(--muted); }
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white; border: none;
+  border-radius: 12px; padding: 13px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800; font-size: 15px;
+  cursor: pointer; transition: all .2s; margin-top: 4px;
+  box-shadow: 0 4px 20px var(--glow);
+  letter-spacing: 0.2px;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 28px var(--glow); }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.form-err {
+  background: rgba(239,68,68,.1);
+  border: 1px solid rgba(239,68,68,.25);
+  color: #f87171; border-radius: 10px;
+  padding: 10px 14px; font-size: 13px;
+  margin-top: 12px; display: none;
+}
+
+/* Edit Profile Modal */
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px;
+}
+.modal-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 800; color: var(--text);
+}
+/* Banner/Avatar upload inside modal */
+.ep-banner {
+  height: 110px;
+  border-radius: 14px; overflow: hidden;
+  background: var(--surface2); border: 2px dashed var(--border);
+  margin-bottom: 14px; cursor: pointer; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .2s;
+}
+.ep-banner:hover { border-color: var(--accent); }
+.ep-banner img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+.ep-banner-hint {
+  position: relative; z-index: 1;
+  text-align: center; color: var(--muted);
+  font-size: 13px; font-weight: 600;
+  pointer-events: none;
+}
+.ep-banner-hint svg { width: 22px; height: 22px; margin: 0 auto 6px; display: block; }
+.ep-av-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.ep-av {
+  width: 60px; height: 60px; border-radius: 50%;
+  overflow: hidden; border: 3px solid var(--border);
+  background: var(--muted2); cursor: pointer; flex-shrink: 0;
+  transition: border-color .18s; position: relative;
+}
+.ep-av img { width: 100%; height: 100%; object-fit: cover; }
+.ep-av:hover { border-color: var(--accent); }
+.ep-av-label { font-size: 13px; font-weight: 600; color: var(--text2); }
+.ep-av-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════
+   EMPTY / LOADING / TOAST
+══════════════════════════════════════════════ */
+.empty {
+  text-align: center; padding: 70px 24px; color: var(--muted);
+}
+.empty-ico { font-size: 44px; margin-bottom: 12px; opacity: .6; }
+.empty p { font-size: 16px; font-weight: 600; margin-bottom: 5px; color: var(--text2); }
+.empty span { font-size: 13.5px; color: var(--muted); }
+.spinner {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; padding: 60px; color: var(--muted); font-size: 14px;
+}
+.spin {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border); border-top-color: var(--accent);
+  border-radius: 50%; animation: rotate .7s linear infinite;
+}
+@keyframes rotate { to { transform: rotate(360deg); } }
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(70px);
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); padding: 12px 20px;
+  border-radius: 13px; font-size: 14px; font-weight: 600;
+  z-index: 300; white-space: nowrap;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow: var(--shadow-lg);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.ok { border-color: rgba(34,197,94,.3); color: var(--success); }
+.toast.err { border-color: rgba(239,68,68,.3); color: var(--danger); }
+
+/* ═══════════════════════════════════════════
+   LIKED POSTS
+══════════════════════════════════════════════ */
+/* uses same .post styles */
+
+/* ═══════════════════════════════════════════
+   MOBILE NAV
+══════════════════════════════════════════════ */
+.mob-nav { display: none; }
+@media(max-width:700px) {
+  .sidebar { display: none; }
+  .right-panel { display: none; }
+  .mob-nav {
+    display: flex !important;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    padding: 8px 0 max(8px,env(safe-area-inset-bottom));
+    justify-content: space-around;
+  }
+  .mob-btn {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+    background: none; border: none;
+    color: var(--muted); font-size: 10px;
+    font-family: 'Manrope', sans-serif; font-weight: 700;
+    cursor: pointer; padding: 6px 14px;
+    border-radius: 12px; transition: all .18s;
+  }
+  .mob-btn.active { color: var(--accent); }
+  .mob-btn svg { width: 22px; height: 22px; }
+  body { padding-bottom: 70px; }
+  .post, .compose { padding: 14px 16px; }
+  .feed-header { padding: 13px 16px; }
+  .stories-row { padding: 14px 16px; }
+  .explore-search-wrap { padding: 14px 16px; }
+  .profile-info-section { padding: 0 16px 16px; }
+  .photos-section { padding: 16px; }
+}
+@media(max-width:1024px) { .right-panel { display: none; } }
+
+/* ═══════════════════════════════════════════
+   STORY CREATE MODAL
+══════════════════════════════════════════════ */
+.story-modal {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,.85);
+  backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeUp .22s ease;
+}
+.story-modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  width: 100%; max-width: 420px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.story-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.story-modal-title {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 800; color: var(--text);
+}
+/* Story preview canvas */
+.story-canvas {
+  width: 100%; aspect-ratio: 9/16;
+  max-height: 340px;
+  background: #000;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.story-canvas img,
+.story-canvas video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.story-canvas-placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 10px;
+  color: var(--muted); font-size: 14px; font-weight: 600;
+}
+.story-canvas-placeholder svg { width: 36px; height: 36px; opacity: .4; }
+.story-text-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 14px 16px;
+  background: linear-gradient(to top, rgba(0,0,0,.7), transparent);
+  color: white; font-size: 16px; font-weight: 600;
+  line-height: 1.5; word-break: break-word;
+  white-space: pre-wrap; min-height: 30px;
+  pointer-events: none;
+}
+.story-modal-tools {
+  padding: 14px 16px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+.story-tool-btn {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  color: var(--text2); font-family: 'Manrope', sans-serif;
+  font-size: 13px; font-weight: 700;
+  padding: 8px 14px; border-radius: 99px; cursor: pointer;
+  transition: all .18s;
+}
+.story-tool-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--glow); }
+.story-tool-btn svg { width: 15px; height: 15px; }
+.story-text-input-row {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: none;
+}
+.story-text-input-row.show { display: block; }
+.story-text-inp {
+  width: 100%; background: var(--surface2);
+  border: 1.5px solid var(--border); border-radius: 12px;
+  color: var(--text); font-family: 'Manrope', sans-serif;
+  font-size: 14px; padding: 10px 14px; outline: none;
+  resize: none; transition: border-color .18s;
+}
+.story-text-inp:focus { border-color: var(--accent); }
+.story-modal-footer {
+  padding: 14px 16px;
+  display: flex; gap: 10px; align-items: center;
+}
+.story-post-btn {
+  flex: 1;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white; border: none; border-radius: 12px;
+  padding: 12px; font-family: 'Manrope', sans-serif;
+  font-weight: 800; font-size: 14px; cursor: pointer;
+  transition: all .2s; box-shadow: 0 4px 16px var(--glow);
+}
+.story-post-btn:hover { transform: translateY(-1px); }
+.story-post-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* ═══════════════════════════════════════════
+   STORY VIEWER
+══════════════════════════════════════════════ */
+.story-viewer {
+  position: fixed; inset: 0; z-index: 400;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeUp .2s ease;
+}
+.story-viewer-inner {
+  width: 100%; max-width: 400px; height: 100%;
+  max-height: 100vh;
+  position: relative; overflow: hidden;
+}
+.story-viewer-media {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.story-viewer-text-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 30px;
+}
+.story-viewer-text-content {
+  font-family: 'Fraunces', serif;
+  font-size: 26px; font-weight: 700;
+  color: var(--text); text-align: center;
+  line-height: 1.4; word-break: break-word;
+}
+.story-viewer-overlay-text {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 60px 20px 30px;
+  background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 100%);
+  color: white; font-size: 17px; font-weight: 600;
+  line-height: 1.5; white-space: pre-wrap;
+}
+/* Progress bars */
+.story-progress {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; gap: 4px; z-index: 10;
+}
+.story-prog-bar {
+  flex: 1; height: 3px; border-radius: 99px;
+  background: rgba(255,255,255,.3); overflow: hidden;
+}
+.story-prog-fill {
+  height: 100%; background: white;
+  border-radius: 99px;
+  transition: width .1s linear;
+}
+/* Story header overlay */
+.story-viewer-head {
+  position: absolute; top: 24px; left: 14px; right: 14px;
+  display: flex; align-items: center; gap: 10px; z-index: 10;
+}
+.story-viewer-av {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid white; overflow: hidden; flex-shrink: 0;
+}
+.story-viewer-av img { width: 100%; height: 100%; object-fit: cover; }
+.story-viewer-name { color: white; font-size: 14px; font-weight: 700; flex: 1; }
+.story-viewer-time { color: rgba(255,255,255,.7); font-size: 12px; }
+.story-viewer-close {
+  background: rgba(0,0,0,.4); border: none;
+  color: white; border-radius: 50%;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; backdrop-filter: blur(6px);
+}
+.story-viewer-close svg { width: 16px; height: 16px; }
+/* tap zones */
+.story-tap-prev, .story-tap-next {
+  position: absolute; top: 0; bottom: 0;
+  width: 40%; z-index: 5; cursor: pointer;
+}
+.story-tap-prev { left: 0; }
+.story-tap-next { right: 0; }
+
+/* ═══════════════════════════════════════════
+   MOBILE FAB (floating post button)
+══════════════════════════════════════════════ */
+.mob-fab {
+  display: none;
+}
+@media(max-width:700px) {
+  .mob-fab {
+    display: flex;
+    position: fixed; bottom: 80px; right: 18px;
+    width: 54px; height: 54px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 50%;
+    align-items: center; justify-content: center;
+    color: white; cursor: pointer; z-index: 90;
+    box-shadow: 0 6px 24px var(--glow);
+    transition: all .2s;
+  }
+  .mob-fab:hover { transform: scale(1.08); }
+  .mob-fab:active { transform: scale(.95); }
+  .mob-fab svg { width: 24px; height: 24px; }
+}
+
+/* Mobile compose modal */
+.mob-compose-modal {
+  position: fixed; inset: 0; z-index: 250;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: flex-end;
+  animation: fadeUp .2s ease;
+}
+.mob-compose-box {
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  border: 1px solid var(--border);
+  width: 100%; padding: 20px 18px 36px;
+  box-shadow: var(--shadow-lg);
+}
+.mob-compose-handle {
+  width: 40px; height: 4px;
+  background: var(--border); border-radius: 99px;
+  margin: 0 auto 16px;
+}
+.mob-compose-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+}
+.mob-compose-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  overflow: hidden; background: var(--muted2); flex-shrink: 0;
+}
+.mob-compose-av img { width: 100%; height: 100%; object-fit: cover; }
+.mob-compose-ta {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--text); font-family: 'Manrope', sans-serif;
+  font-size: 16px; resize: none; min-height: 80px;
+  caret-color: var(--accent); line-height: 1.6;
+}
+.mob-compose-ta::placeholder { color: var(--muted2); }
+.mob-compose-preview {
+  display: none; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border); margin-bottom: 12px; position: relative;
+}
+.mob-compose-preview img, .mob-compose-preview video {
+  width: 100%; max-height: 200px; object-fit: cover; display: block;
+}
+.mob-compose-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--border); padding-top: 12px; margin-top: 10px;
+}
+/* ═══════════════════════════════════════════
+   OTHER USER PROFILE
+══════════════════════════════════════════════ */
+.other-profile-overlay {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(0,0,0,.5);
+  backdrop-filter: blur(8px);
+  animation: fadeUp .2s ease;
+}
+.other-profile-panel {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 100%; max-width: 520px;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideIn .25s cubic-bezier(.32,1,.4,1);
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.op-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.op-back {
+  background: none; border: none;
+  color: var(--text); cursor: pointer;
+  padding: 7px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .18s;
+}
+.op-back:hover { background: var(--surface2); }
+.op-back svg { width: 20px; height: 20px; }
+.op-header-name {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 800; color: var(--text);
+}
+.op-banner {
+  height: 160px;
+  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  position: relative; overflow: hidden;
+}
+.op-banner img { width: 100%; height: 100%; object-fit: cover; }
+.op-banner-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--glow), transparent);
+}
+.op-info {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.op-av-row {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -32px; margin-bottom: 12px;
+}
+.op-av {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 4px solid var(--surface);
+  overflow: hidden; background: var(--muted2);
+}
+.op-av img { width: 100%; height: 100%; object-fit: cover; }
+.op-follow-btn {
+  background: var(--text); color: var(--bg);
+  border: none; border-radius: 99px;
+  padding: 9px 22px; font-family: 'Manrope', sans-serif;
+  font-weight: 800; font-size: 14px; cursor: pointer;
+  transition: all .2s; margin-bottom: 6px;
+}
+.op-follow-btn:hover { opacity: .85; }
+.op-follow-btn.following {
+  background: none; color: var(--text);
+  border: 1.5px solid var(--border);
+}
+.op-follow-btn.following:hover {
+  border-color: var(--danger); color: var(--danger);
+}
+.op-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 900;
+  color: var(--text); letter-spacing: -.5px;
+}
+.op-handle { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.op-bio { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 10px; }
+.op-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.op-stats { display: flex; gap: 20px; margin-top: 12px; }
+.op-stat { font-size: 14px; color: var(--muted); }
+.op-stat strong { color: var(--text); font-weight: 800; font-size: 15px; }
+.op-posts { background: var(--bg); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════
+     AUTH MODAL
+══════════════════════════════ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <div class="modal-logo">✦ Nebula</div>
+    <p class="modal-tagline">Your universe, your voice</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchAuthTab('login')">Sign In</button>
+      <button class="modal-tab" onclick="switchAuthTab('register')">Create Account</button>
+    </div>
+    <div id="login-form">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="login-u" type="text" placeholder="Enter your username" autocomplete="username"/>
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Sign In →</button>
+      <div class="form-err" id="login-err"></div>
+    </div>
+    <div id="reg-form" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="reg-u" type="text" placeholder="Choose a username" autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Display Name</label>
+        <input class="form-input" id="reg-dn" type="text" placeholder="Your name"/>
+      </div>
+      <button class="btn-primary" onclick="doRegister()">Create Account →</button>
+      <div class="form-err" id="reg-err"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     EDIT PROFILE MODAL
+══════════════════════════════ -->
+<div class="modal-overlay" id="edit-modal" style="display:none">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title">Edit Profile</div>
+      <button class="icon-btn" onclick="hideEdit()"><i data-lucide="x"></i></button>
+    </div>
+
+    <!-- Banner upload -->
+    <div class="ep-banner" id="ep-banner-wrap" onclick="document.getElementById('ep-banner-inp').click()">
+      <img src="" alt="" id="ep-banner-preview" style="display:none"/>
+      <div class="ep-banner-hint" id="ep-banner-hint">
+        <i data-lucide="image" style="display:block;margin:0 auto 6px;width:22px;height:22px;"></i>
+        Click to upload banner
+      </div>
+    </div>
+    <input type="file" id="ep-banner-inp" accept="image/*" onchange="handleEpBanner(this)"/>
+
+    <!-- Avatar upload -->
+    <div class="ep-av-row">
+      <div class="ep-av" id="ep-av-wrap" onclick="document.getElementById('ep-av-inp').click()">
+        <img src="" alt="" id="ep-av-preview"/>
+      </div>
+      <input type="file" id="ep-av-inp" accept="image/*" onchange="handleEpAvatar(this)"/>
+      <div>
+        <div class="ep-av-label">Profile Photo</div>
+        <div class="ep-av-sub">Click avatar to change</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Display Name</label>
+      <input class="form-input" id="ep-dn" type="text"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bio</label>
+      <input class="form-input" id="ep-bio" type="text" placeholder="Tell the world about yourself"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Location</label>
+      <input class="form-input" id="ep-loc" type="text" placeholder="Where are you?"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Website</label>
+      <input class="form-input" id="ep-web" type="text" placeholder="https://..."/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Interests (comma separated)</label>
+      <input class="form-input" id="ep-tags" type="text" placeholder="#art, #music, #design"/>
+    </div>
+    <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+    <div class="form-err" id="ep-err"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     MAIN APP
+══════════════════════════════ -->
+<div class="app" id="app" style="display:none">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">✦</div>
+      <div class="logo-text">Nebula</div>
+    </div>
+
+    <div class="nav-label">Navigation</div>
+    <button class="nav-item active" id="nav-home" onclick="gotoPage('home')">
+      <i data-lucide="home"></i> Home
+    </button>
+    <button class="nav-item" id="nav-explore" onclick="gotoPage('explore')">
+      <i data-lucide="compass"></i> Explore
+    </button>
+    <button class="nav-item" id="nav-profile" onclick="gotoPage('profile')">
+      <i data-lucide="user"></i> Profile
+    </button>
+    <button class="nav-item" id="nav-liked" onclick="gotoPage('liked')">
+      <i data-lucide="heart"></i> Liked
+    </button>
+    <button class="nav-item" id="nav-notifs" onclick="gotoPage('home')">
+      <i data-lucide="bell"></i> Notifications
+      <span class="nav-badge" id="notif-badge" style="display:none">3</span>
+    </button>
+
+    <div class="divider"></div>
+
+    <!-- Theme Picker -->
+    <div class="theme-section">
+      <div class="theme-sec-label">
+        <i data-lucide="palette"></i> Theme
+      </div>
+      <div class="theme-grid">
+        <div class="t-dot on" data-t="light" onclick="setTheme('light')" title="Light"></div>
+        <div class="t-dot" data-t="dark" onclick="setTheme('dark')" title="Dark"></div>
+        <div class="t-dot" data-t="gray" onclick="setTheme('gray')" title="Gray"></div>
+        <div class="t-dot" data-t="purple" onclick="setTheme('purple')" title="Purple"></div>
+        <div class="t-dot" data-t="blue" onclick="setTheme('blue')" title="Blue"></div>
+      </div>
+      <div class="t-names">
+        <span>Light</span><span>Dark</span><span>Gray</span><span>Violet</span><span>Ocean</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- User card -->
+    <div class="sidebar-user" onclick="gotoPage('profile')">
+      <div class="sidebar-user-av">
+        <img id="sb-avatar" src="" alt=""/>
+      </div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sb-name">—</div>
+        <div class="sidebar-user-handle" id="sb-handle">@—</div>
+      </div>
+      <button class="icon-btn" onclick="event.stopPropagation();doLogout()" title="Sign out">
+        <i data-lucide="log-out"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- ════ HOME ════ -->
+    <div class="page active" id="page-home">
+      <div class="feed-header">
+        <div class="feed-header-title">Home</div>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn" onclick="loadPosts()" title="Refresh"><i data-lucide="refresh-cw"></i></button>
+        </div>
+      </div>
+      <div class="feed-tabs">
+        <button class="f-tab active">For You</button>
+        <button class="f-tab">Following</button>
+      </div>
+
+      <!-- Stories -->
+      <div class="stories-row" id="stories-row">
+        <!-- injected by JS -->
+      </div>
+
+      <!-- Compose -->
+      <div class="compose">
+        <div class="compose-av">
+          <img id="compose-av" src="" alt=""/>
+        </div>
+        <div class="compose-body">
+          <textarea class="compose-ta" id="post-ta" placeholder="What's happening in your universe?" rows="3" maxlength="500" oninput="onTaInput()"></textarea>
+          <div class="char-count" id="char-count">500</div>
+          <div class="compose-preview" id="compose-preview">
+            <div id="preview-media"></div>
+            <button class="rm-media" onclick="removeMedia()">
+              <i data-lucide="x" style="width:13px;height:13px"></i>
+            </button>
+          </div>
+          <div class="compose-actions">
+            <div class="compose-tools">
+              <button class="tool-btn" title="Image" onclick="document.getElementById('fi-img').click()"><i data-lucide="image"></i></button>
+              <button class="tool-btn" title="Video" onclick="document.getElementById('fi-vid').click()"><i data-lucide="video"></i></button>
+              <button class="tool-btn" title="GIF" onclick="toast('GIF picker coming soon!','')"><i data-lucide="file-image"></i></button>
+              <input type="file" id="fi-img" accept="image/*" onchange="previewFile(this)"/>
+              <input type="file" id="fi-vid" accept="video/*" onchange="previewFile(this)"/>
+            </div>
+            <button class="post-btn" id="post-btn" onclick="submitPost()">Post</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feed -->
+      <div id="feed"><div class="spinner"><div class="spin"></div> Loading posts…</div></div>
+    </div>
+
+    <!-- ════ EXPLORE ════ -->
+    <div class="page" id="page-explore">
+      <div class="feed-header">
+        <div class="feed-header-title">Explore</div>
+      </div>
+      <div class="explore-search-wrap">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input class="search-input" id="ex-search" type="text" placeholder="Search posts, users, hashtags…" oninput="doSearch()"/>
+        </div>
+      </div>
+      <div class="explore-tabs">
+        <button class="e-tab active" onclick="setExploreTab(this,'all')">Top</button>
+        <button class="e-tab" onclick="setExploreTab(this,'users')">Users</button>
+        <button class="e-tab" onclick="setExploreTab(this,'hashtags')">Hashtags</button>
+        <button class="e-tab" onclick="setExploreTab(this,'posts')">Posts</button>
+        <button class="e-tab" onclick="setExploreTab(this,'media')">Media</button>
+      </div>
+      <div id="explore-grid" class="explore-grid"></div>
+    </div>
+
+    <!-- ════ PROFILE ════ -->
+    <div class="page" id="page-profile">
+      <div class="feed-header">
+        <div class="feed-header-title">Profile</div>
+        <button class="icon-btn" onclick="showEdit()"><i data-lucide="edit-2"></i></button>
+      </div>
+
+      <!-- Banner -->
+      <div class="profile-banner" id="profile-banner-wrap" onclick="document.getElementById('fi-banner').click()">
+        <img src="" alt="" id="profile-banner-img" style="display:none"/>
+        <div class="banner-overlay">
+          <i data-lucide="camera"></i> Change Banner
+        </div>
+        <div class="banner-hint">Click to upload</div>
+        <input type="file" id="fi-banner" accept="image/*" onchange="handleBannerUpload(this)" style="display:none"/>
+      </div>
+
+      <!-- Profile Info -->
+      <div class="profile-info-section">
+        <div class="profile-av-row">
+          <div class="profile-av-wrap">
+            <div class="profile-av" id="prof-av-wrap" onclick="document.getElementById('fi-av').click()">
+              <img src="" alt="" id="profile-avatar"/>
+            </div>
+            <div class="av-edit-badge" onclick="document.getElementById('fi-av').click()">
+              <i data-lucide="camera"></i>
+            </div>
+            <input type="file" id="fi-av" accept="image/*" onchange="handleAvatarUpload(this)" style="display:none"/>
+          </div>
+          <button class="edit-profile-btn" onclick="showEdit()">Edit Profile</button>
+        </div>
+
+        <div class="profile-name-row">
+          <div class="profile-display-name" id="prof-dn">—</div>
+        </div>
+        <div class="profile-handle" id="prof-handle">@—</div>
+        <div class="profile-bio" id="prof-bio"></div>
+        <div class="profile-tags" id="prof-tags"></div>
+        <div class="profile-meta" id="prof-meta"></div>
+        <div class="profile-stats" id="prof-stats"></div>
+      </div>
+
+      <!-- Profile Tabs -->
+      <div class="feed-tabs">
+        <button class="f-tab active" onclick="switchProfTab('posts',this)" id="ptab-posts">Posts</button>
+        <button class="f-tab" onclick="switchProfTab('liked',this)" id="ptab-liked">Liked</button>
+        <button class="f-tab" onclick="switchProfTab('media',this)" id="ptab-media">Media</button>
+      </div>
+
+      <!-- Photos grid (visible in media tab) -->
+      <div id="prof-photos-section" class="photos-section" style="display:none">
+        <div class="section-header">
+          <div class="section-title">Photos</div>
+          <button class="section-more"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <div class="photos-grid" id="prof-photos-grid"></div>
+      </div>
+
+      <div id="profile-feed"><div class="spinner"><div class="spin"></div> Loading…</div></div>
+    </div>
+
+    <!-- ════ LIKED ════ -->
+    <div class="page" id="page-liked">
+      <div class="feed-header">
+        <div class="feed-header-title">Liked Posts</div>
+      </div>
+      <div id="liked-feed"><div class="spinner"><div class="spin"></div> Loading…</div></div>
+    </div>
+
+  </main>
+
+  <!-- ── RIGHT PANEL ── -->
+  <aside class="right-panel">
+    <div class="search-box">
+      <i data-lucide="search"></i>
+      <input class="search-input" type="text" placeholder="Search Nebula…" oninput="doSearch(this.value)"/>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-card-title">Trending</div>
+      <div class="trend-item">
+        <div class="trend-cat">Trending · Technology</div>
+        <div class="trend-tag">#nebula</div>
+        <div class="trend-count">1,248 posts</div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-cat">Trending · Design</div>
+        <div class="trend-tag">#uidesign</div>
+        <div class="trend-count">892 posts</div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-cat">Trending · Science</div>
+        <div class="trend-tag">#space</div>
+        <div class="trend-count">741 posts</div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-cat">Trending · Art</div>
+        <div class="trend-tag">#digitalart</div>
+        <div class="trend-count">534 posts</div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-cat">Music</div>
+        <div class="trend-tag">#lofi</div>
+        <div class="trend-count">318 posts</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-card-title">Who to Follow</div>
+      <div id="who-to-follow">
+        <div class="follow-item">
+          <div class="follow-av"><img src="https://api.dicebear.com/7.x/thumbs/svg?seed=zara" alt=""/></div>
+          <div class="follow-info">
+            <div class="follow-name">Zara Chen</div>
+            <div class="follow-handle">@zara.design</div>
+          </div>
+          <button class="follow-btn">Follow</button>
+        </div>
+        <div class="follow-item">
+          <div class="follow-av"><img src="https://api.dicebear.com/7.x/thumbs/svg?seed=milo" alt=""/></div>
+          <div class="follow-info">
+            <div class="follow-name">Milo Rivera</div>
+            <div class="follow-handle">@milo.photo</div>
+          </div>
+          <button class="follow-btn">Follow</button>
+        </div>
+        <div class="follow-item">
+          <div class="follow-av"><img src="https://api.dicebear.com/7.x/thumbs/svg?seed=luna98" alt=""/></div>
+          <div class="follow-info">
+            <div class="follow-name">Luna Park</div>
+            <div class="follow-handle">@luna.art</div>
+          </div>
+          <button class="follow-btn">Follow</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Mobile Nav -->
+<nav class="mob-nav">
+  <button class="mob-btn active" id="mn-home" onclick="gotoPage('home')"><i data-lucide="home"></i><span>Home</span></button>
+  <button class="mob-btn" id="mn-explore" onclick="gotoPage('explore')"><i data-lucide="compass"></i><span>Explore</span></button>
+  <button class="mob-btn" id="mn-profile" onclick="gotoPage('profile')"><i data-lucide="user"></i><span>Profile</span></button>
+  <button class="mob-btn" id="mn-liked" onclick="gotoPage('liked')"><i data-lucide="heart"></i><span>Liked</span></button>
+</nav>
+
+<!-- ══════════════════════════
+     OTHER USER PROFILE
+══════════════════════════════ -->
+<div class="other-profile-overlay" id="op-overlay" style="display:none" onclick="closeOtherProfile(event)">
+  <div class="other-profile-panel" id="op-panel" onclick="event.stopPropagation()">
+    <div class="op-header">
+      <button class="op-back" onclick="closeOtherProfile()"><i data-lucide="arrow-left"></i></button>
+      <div class="op-header-name" id="op-header-name">Profile</div>
+    </div>
+    <div class="op-banner" id="op-banner">
+      <img src="" alt="" id="op-banner-img" style="display:none"/>
+      <div class="op-banner-gradient"></div>
+    </div>
+    <div class="op-info">
+      <div class="op-av-row">
+        <div class="op-av"><img src="" alt="" id="op-av"/></div>
+        <button class="op-follow-btn" id="op-follow-btn" onclick="toggleFollow()">Follow</button>
+      </div>
+      <div class="op-name" id="op-name"></div>
+      <div class="op-handle" id="op-handle"></div>
+      <div class="op-bio" id="op-bio"></div>
+      <div class="op-tags" id="op-tags"></div>
+      <div class="op-stats" id="op-stats"></div>
+    </div>
+    <div class="op-posts" id="op-posts">
+      <div class="spinner"><div class="spin"></div> Loading…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     STORY CREATE MODAL
+══════════════════════════════ -->
+<div class="story-modal" id="story-modal" style="display:none">
+  <div class="story-modal-box">
+    <div class="story-modal-header">
+      <div class="story-modal-title">Add Story</div>
+      <button class="icon-btn" onclick="closeStoryModal()"><i data-lucide="x"></i></button>
+    </div>
+    <!-- Preview canvas -->
+    <div class="story-canvas" id="story-canvas">
+      <div class="story-canvas-placeholder" id="story-placeholder">
+        <i data-lucide="image"></i>
+        <span>Add photo, video or text</span>
+      </div>
+      <img id="story-preview-img" style="display:none" alt=""/>
+      <video id="story-preview-vid" style="display:none" controls playsinline></video>
+      <div class="story-text-overlay" id="story-text-overlay"></div>
+    </div>
+    <!-- Tools -->
+    <div class="story-modal-tools">
+      <button class="story-tool-btn" onclick="document.getElementById('story-img-inp').click()">
+        <i data-lucide="image"></i> Photo
+      </button>
+      <button class="story-tool-btn" onclick="document.getElementById('story-vid-inp').click()">
+        <i data-lucide="video"></i> Video
+      </button>
+      <button class="story-tool-btn" onclick="toggleStoryText()">
+        <i data-lucide="type"></i> Text
+      </button>
+      <button class="story-tool-btn" onclick="clearStoryMedia()">
+        <i data-lucide="trash-2"></i> Clear
+      </button>
+      <input type="file" id="story-img-inp" accept="image/*" onchange="handleStoryMedia(this,'image')"/>
+      <input type="file" id="story-vid-inp" accept="video/*" onchange="handleStoryMedia(this,'video')"/>
+    </div>
+    <!-- Text input -->
+    <div class="story-text-input-row" id="story-text-row">
+      <textarea class="story-text-inp" id="story-text-inp" rows="2"
+        placeholder="Add text to your story…" oninput="updateStoryTextOverlay()"></textarea>
+    </div>
+    <!-- Footer -->
+    <div class="story-modal-footer">
+      <button class="story-post-btn" id="story-post-btn" onclick="publishStory()">
+        Share Story →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     STORY VIEWER
+══════════════════════════════ -->
+<div class="story-viewer" id="story-viewer" style="display:none">
+  <div class="story-viewer-inner">
+    <!-- Progress -->
+    <div class="story-progress" id="sv-progress"></div>
+    <!-- Header -->
+    <div class="story-viewer-head">
+      <div class="story-viewer-av"><img id="sv-av" src="" alt=""/></div>
+      <div class="story-viewer-name" id="sv-name"></div>
+      <div class="story-viewer-time" id="sv-time"></div>
+      <button class="story-viewer-close" onclick="closeStoryViewer()">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <!-- Media / text bg -->
+    <img id="sv-img" class="story-viewer-media" style="display:none" alt=""/>
+    <video id="sv-vid" class="story-viewer-media" style="display:none" autoplay playsinline></video>
+    <div id="sv-text-bg" class="story-viewer-text-bg" style="display:none">
+      <div class="story-viewer-text-content" id="sv-text-content"></div>
+    </div>
+    <!-- Overlay text -->
+    <div class="story-viewer-overlay-text" id="sv-overlay-text" style="display:none"></div>
+    <!-- Tap zones -->
+    <div class="story-tap-prev" onclick="storyViewerNav(-1)"></div>
+    <div class="story-tap-next" onclick="storyViewerNav(1)"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     MOBILE FAB + COMPOSE
+══════════════════════════════ -->
+<button class="mob-fab" id="mob-fab" onclick="openMobCompose()">
+  <i data-lucide="plus"></i>
+</button>
+
+<div class="mob-compose-modal" id="mob-compose-modal" style="display:none">
+  <div class="mob-compose-box">
+    <div class="mob-compose-handle"></div>
+    <div class="mob-compose-header">
+      <div class="mob-compose-av">
+        <img id="mob-compose-av" src="" alt=""/>
+      </div>
+      <textarea class="mob-compose-ta" id="mob-ta" placeholder="What's happening in your universe?" rows="3" maxlength="500"></textarea>
+    </div>
+    <div class="mob-compose-preview" id="mob-preview">
+      <div id="mob-preview-media"></div>
+      <button class="rm-media" style="position:absolute;top:8px;right:8px" onclick="removeMobMedia()">
+        <i data-lucide="x" style="width:13px;height:13px"></i>
+      </button>
+    </div>
+    <div class="mob-compose-actions">
+      <div style="display:flex;gap:4px">
+        <button class="tool-btn" onclick="document.getElementById('mob-img-inp').click()"><i data-lucide="image"></i></button>
+        <button class="tool-btn" onclick="document.getElementById('mob-vid-inp').click()"><i data-lucide="video"></i></button>
+        <input type="file" id="mob-img-inp" accept="image/*" onchange="previewMobFile(this)"/>
+        <input type="file" id="mob-vid-inp" accept="video/*" onchange="previewMobFile(this)"/>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="edit-profile-btn" onclick="closeMobCompose()">Cancel</button>
+        <button class="post-btn" id="mob-post-btn" onclick="submitMobPost()">Post</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════
+     SCRIPT
+══════════════════════════════ -->
+<script>
+/* ── State ── */
+let CU = JSON.parse(localStorage.getItem('nb_user') || 'null');
+let LIKED = new Set(JSON.parse(localStorage.getItem('nb_liked') || '[]'));
+let THEME = localStorage.getItem('nb_theme') || 'light';
+let curPage = 'home';
+let curProfTab = 'posts';
+let allPosts = [];
+let selFile = null;
+let epBannerFile = null;
+let epAvatarFile = null;
+let STORIES = JSON.parse(localStorage.getItem('nb_stories') || '[]');
+let FOLLOWING = new Set(); // usernames the current user follows
+// Expire stories older than 24h
+STORIES = STORIES.filter(s => (Date.now() - new Date(s.created_at).getTime()) < 86400000);
+localStorage.setItem('nb_stories', JSON.stringify(STORIES));
+
+function loadFollowing() {
+  if (!CU) return;
+  FOLLOWING = new Set(JSON.parse(localStorage.getItem(`nb_following_${CU.username}`) || '[]'));
+}
+function saveFollowing() {
+  if (!CU) return;
+  localStorage.setItem(`nb_following_${CU.username}`, JSON.stringify([...FOLLOWING]));
+}
+
+/* ── Boot ── */
+window.addEventListener('DOMContentLoaded', () => {
+  setTheme(THEME, false);
+  lucide.createIcons();
+  if (CU) boot();
+  else document.getElementById('auth-modal').style.display = 'flex';
+});
+
+function boot() {
+  document.getElementById('auth-modal').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  loadFollowing();
+  refreshUI();
+  loadPosts();
+  buildStories();
+  lucide.createIcons();
+}
+
+function refreshUI() {
+  if (!CU) return;
+  const av = localStorage.getItem(`nb_av_${CU.username}`) || CU.avatar || dicebear(CU.username);
+  q('sb-avatar').src = av;
+  q('compose-av').src = av;
+  q('sb-name').textContent = CU.display_name || CU.username;
+  q('sb-handle').textContent = '@' + CU.username;
+  // Show mobile FAB
+  const fab = q('mob-fab');
+  if (fab) fab.style.display = '';
+}
+
+/* ── Theme ── */
+function setTheme(t, save=true) {
+  THEME = t;
+  document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('.t-dot').forEach(d => d.classList.toggle('on', d.dataset.t === t));
+  if (save) localStorage.setItem('nb_theme', t);
+}
+
+/* ── Auth ── */
+function switchAuthTab(tab) {
+  const isLogin = tab === 'login';
+  document.querySelectorAll('.modal-tab').forEach((t,i) => t.classList.toggle('active', isLogin ? i===0 : i===1));
+  q('login-form').style.display = isLogin ? 'block' : 'none';
+  q('reg-form').style.display = isLogin ? 'none' : 'block';
+}
+
+async function doLogin() {
+  const u = q('login-u').value.trim();
+  if (!u) return;
+  try {
+    const r = await fetch('/api/users/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({username:u})
+    });
+    const d = await r.json();
+    if (!r.ok) { showErr('login-err', d.error); return; }
+    CU = d; localStorage.setItem('nb_user', JSON.stringify(d)); boot();
+  } catch(e) { showErr('login-err','Network error'); }
+}
+
+async function doRegister() {
+  const u = q('reg-u').value.trim();
+  const dn = q('reg-dn').value.trim() || u;
+  if (!u) return;
+  try {
+    const r = await fetch('/api/users/register', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({username:u, display_name:dn})
+    });
+    const d = await r.json();
+    if (!r.ok) { showErr('reg-err', d.error); return; }
+    CU = d; localStorage.setItem('nb_user', JSON.stringify(d)); boot();
+  } catch(e) { showErr('reg-err','Network error'); }
+}
+
+function doLogout() {
+  if (CU) {
+    localStorage.removeItem(`nb_av_${CU.username}`);
+    localStorage.removeItem(`nb_bn_${CU.username}`);
+    localStorage.removeItem('nb_liked');
+  }
+  CU = null;
+  localStorage.removeItem('nb_user');
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('auth-modal').style.display = 'flex';
+}
+
+function showErr(id, msg) {
+  const el = q(id); el.textContent = msg; el.style.display = 'block';
+}
+
+/* ── Navigation ── */
+function gotoPage(page) {
+  curPage = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  q('page-'+page).classList.add('active');
+  ['home','explore','profile','liked'].forEach(p => {
+    const n = q('nav-'+p), m = q('mn-'+p);
+    if(n) n.classList.toggle('active', p===page);
+    if(m) m.classList.toggle('active', p===page);
+  });
+  if (page==='explore') loadExplore();
+  if (page==='profile') loadProfilePage();
+  if (page==='liked') loadLiked();
+  lucide.createIcons();
+}
+
+/* ── Compose ── */
+function onTaInput() {
+  const rem = 500 - q('post-ta').value.length;
+  const el = q('char-count');
+  el.textContent = rem;
+  el.className = 'char-count' + (rem<50?' warn':'') + (rem<10?' over':'');
+}
+
+function previewFile(inp) {
+  const f = inp.files[0]; if(!f) return;
+  selFile = f;
+  const url = URL.createObjectURL(f);
+  const pm = q('preview-media');
+  if (f.type.startsWith('video/')) pm.innerHTML = `<video src="${url}" controls style="width:100%;max-height:260px;display:block"></video>`;
+  else pm.innerHTML = `<img src="${url}" alt="" style="width:100%;max-height:260px;object-fit:cover"/>`;
+  q('compose-preview').style.display = 'block';
+  if (inp.id==='fi-img') q('fi-vid').value = '';
+  else q('fi-img').value = '';
+  lucide.createIcons();
+}
+
+function removeMedia() {
+  selFile = null;
+  q('compose-preview').style.display = 'none';
+  q('preview-media').innerHTML = '';
+  q('fi-img').value = ''; q('fi-vid').value = '';
+}
+
+async function submitPost() {
+  const text = q('post-ta').value.trim();
+  if (!text && !selFile) return;
+  const btn = q('post-btn');
+  btn.disabled = true; btn.textContent = 'Posting…';
+  const fd = new FormData();
+  fd.append('text', text);
+  fd.append('user_id', CU.id);
+  if (selFile) fd.append('media', selFile);
+  try {
+    const r = await fetch('/api/posts', {method:'POST', body:fd});
+    if (r.ok) {
+      q('post-ta').value = ''; onTaInput(); removeMedia();
+      toast('Post published! ✦', 'ok'); loadPosts();
+    } else {
+      const e = await r.json(); toast(e.error||'Failed','err');
+    }
+  } catch(e) { toast('Network error','err'); }
+  btn.disabled = false; btn.textContent = 'Post';
+}
+
+/* ── Feed ── */
+async function loadPosts() {
+  try {
+    const r = await fetch(`/api/posts?user_id=${CU?.id||''}`);
+    allPosts = await r.json();
+    renderFeed(allPosts, 'feed');
+    buildStories(allPosts);
+  } catch(e) {
+    q('feed').innerHTML = '<div class="empty"><div class="empty-ico">⚠️</div><p>Could not load posts</p></div>';
+  }
+}
+
+async function loadExplore() {
+  if (!allPosts.length) {
+    const r = await fetch(`/api/posts?user_id=${CU?.id||''}`);
+    allPosts = await r.json();
+  }
+  renderExploreGrid(allPosts);
+}
+
+async function loadLiked() {
+  try {
+    const r = await fetch(`/api/users/${CU.username}/liked?user_id=${CU.id}`);
+    const posts = await r.json();
+    renderFeed(posts, 'liked-feed');
+  } catch(e) {}
+}
+
+function doSearch(q2) {
+  const q3 = (q2 !== undefined ? q2 : (document.getElementById('ex-search')?.value || '')).toLowerCase();
+  const filtered = q3 ? allPosts.filter(p =>
+    (p.text||'').toLowerCase().includes(q3) || (p.username||'').toLowerCase().includes(q3)
+  ) : allPosts;
+  if (curPage === 'explore') renderExploreGrid(filtered);
+  else renderFeed(filtered, 'feed');
+}
+
+function setExploreTab(el, mode) {
+  document.querySelectorAll('.e-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderExploreGrid(allPosts, mode);
+}
+
+/* ── Render Feed ── */
+function renderFeed(posts, containerId) {
+  const el = document.getElementById(containerId);
+  if (!posts?.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-ico">✦</div><p>Nothing here yet</p><span>Be the first to post!</span></div>`;
+    return;
+  }
+  el.innerHTML = posts.map((p,i) => renderPost(p,i)).join('');
+  lucide.createIcons();
+}
+
+function renderPost(p, idx=0) {
+  const liked = p.liked_by_me || LIKED.has(p.id);
+  const localAv = (CU && p.username === CU.username) ? localStorage.getItem(`nb_av_${CU.username}`) : null;
+  const av = localAv || p.avatar || dicebear(p.username);
+  const isOwner = CU && p.user_id === CU.id;
+  const isFollowing = FOLLOWING.has(p.username);
+  let media = '';
+  if (p.media_url) {
+    media = p.media_kind==='video'
+      ? `<div class="post-media"><video src="${p.media_url}" controls preload="metadata"></video></div>`
+      : `<div class="post-media"><img src="${p.media_url}" alt="" loading="lazy"/></div>`;
+  }
+  return `<div class="post" id="post-${p.id}" style="animation-delay:${idx*35}ms">
+    <div class="post-av" onclick="openUserProfile('${p.username}')" style="cursor:pointer">
+      <img src="${av}" alt=""/>
+    </div>
+    <div class="post-body">
+      <div class="post-header">
+        <span class="post-name" onclick="openUserProfile('${p.username}')" style="cursor:pointer">${esc(p.display_name||p.username)}</span>
+        <span class="post-handle" onclick="openUserProfile('${p.username}')" style="cursor:pointer">@${esc(p.username)}</span>
+        <span class="post-dot">·</span>
+        <span class="post-time">${timeAgo(p.created_at)}</span>
+        ${!isOwner ? `<button class="action-btn" style="margin-left:auto;font-size:12px;padding:4px 10px;${isFollowing?'color:var(--muted)':''}" onclick="quickFollow('${p.username}',this)">
+          ${isFollowing ? 'Following' : '+ Follow'}
+        </button>` : `<button class="post-more"><i data-lucide="more-horizontal"></i></button>`}
+      </div>
+      ${p.text ? `<div class="post-text">${esc(p.text)}</div>` : ''}
+      ${media}
+      <div class="post-footer">
+        <button class="action-btn ${liked?'liked':''}" onclick="likePost('${p.id}',this)">
+          <i data-lucide="heart" style="${liked?'fill:currentColor':''}"></i> ${p.likes}
+        </button>
+        <button class="action-btn" onclick="toast('Comments coming soon!','')">
+          <i data-lucide="message-circle"></i> ${Math.floor(Math.random()*20)}
+        </button>
+        <button class="action-btn" onclick="toast('Shared! ✦','ok')">
+          <i data-lucide="share-2"></i>
+        </button>
+        ${isOwner ? `<button class="action-btn" onclick="deletePost('${p.id}')" style="margin-left:auto;color:var(--muted)"><i data-lucide="trash-2"></i></button>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+async function likePost(id, btn) {
+  try {
+    const r = await fetch(`/api/posts/${id}/like`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({user_id: CU.id})
+    });
+    const d = await r.json();
+    d.liked ? LIKED.add(id) : LIKED.delete(id);
+    localStorage.setItem('nb_liked', JSON.stringify([...LIKED]));
+    btn.classList.toggle('liked', d.liked);
+    btn.innerHTML = `<i data-lucide="heart" style="${d.liked?'fill:currentColor':''}"></i> ${d.likes}`;
+    lucide.createIcons();
+  } catch(e) {}
+}
+
+async function deletePost(id) {
+  if (!confirm('Delete this post?')) return;
+  try {
+    const r = await fetch(`/api/posts/${id}`, {
+      method:'DELETE', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({user_id: CU.id})
+    });
+    if (r.ok) { document.getElementById('post-'+id)?.remove(); toast('Deleted','ok'); }
+  } catch(e) {}
+}
+
+/* ── Other User Profile ── */
+let opCurrentUser = null;
+
+async function openUserProfile(username) {
+  if (username === CU?.username) { gotoPage('profile'); return; }
+  opCurrentUser = username;
+  q('op-overlay').style.display = 'block';
+  q('op-header-name').textContent = '@' + username;
+  q('op-posts').innerHTML = '<div class="spinner"><div class="spin"></div> Loading…</div>';
+  // Reset
+  q('op-banner-img').style.display = 'none';
+  q('op-bio').textContent = '';
+  q('op-tags').innerHTML = '';
+  lucide.createIcons();
+  try {
+    const r = await fetch(`/api/users/${username}`);
+    const u = await r.json();
+    // Banner
+    if (u.banner) { q('op-banner-img').src = u.banner; q('op-banner-img').style.display = 'block'; }
+    // Avatar
+    q('op-av').src = u.avatar || dicebear(username);
+    q('op-name').textContent = u.display_name || u.username;
+    q('op-handle').textContent = '@' + u.username;
+    q('op-bio').textContent = u.bio || '';
+    q('op-header-name').textContent = u.display_name || u.username;
+    // Tags
+    const tags = (u.tags||'').split(',').map(s=>s.trim()).filter(Boolean);
+    q('op-tags').innerHTML = tags.map(t=>`<span class="profile-tag">${esc(t)}</span>`).join('');
+    // Stats
+    q('op-stats').innerHTML = `
+      <div class="op-stat"><strong>${u.posts_count||0}</strong> Posts</div>
+      <div class="op-stat"><strong>${u.followers_count||0}</strong> Followers</div>
+      <div class="op-stat"><strong>${u.following_count||0}</strong> Following</div>`;
+    // Follow button
+    updateFollowBtn(username);
+    // Posts
+    const pr = await fetch(`/api/users/${username}/posts?user_id=${CU?.id||''}`);
+    const posts = await pr.json();
+    if (!posts.length) {
+      q('op-posts').innerHTML = '<div class="empty"><div class="empty-ico">✦</div><p>No posts yet</p></div>';
+    } else {
+      q('op-posts').innerHTML = posts.map((p,i) => renderPost(p,i)).join('');
+    }
+    lucide.createIcons();
+  } catch(e) { q('op-posts').innerHTML = '<div class="empty"><p>Could not load profile</p></div>'; }
+}
+
+function closeOtherProfile(e) {
+  if (e && e.target !== q('op-overlay')) return;
+  q('op-overlay').style.display = 'none';
+  opCurrentUser = null;
+}
+
+function updateFollowBtn(username) {
+  const btn = q('op-follow-btn');
+  const isFollowing = FOLLOWING.has(username);
+  btn.textContent = isFollowing ? 'Following' : 'Follow';
+  btn.className = 'op-follow-btn' + (isFollowing ? ' following' : '');
+}
+
+function toggleFollow() {
+  if (!opCurrentUser) return;
+  if (FOLLOWING.has(opCurrentUser)) {
+    FOLLOWING.delete(opCurrentUser);
+    toast(`Unfollowed @${opCurrentUser}`, '');
+  } else {
+    FOLLOWING.add(opCurrentUser);
+    toast(`Following @${opCurrentUser} ✦`, 'ok');
+  }
+  saveFollowing();
+  updateFollowBtn(opCurrentUser);
+  buildStories(allPosts); // refresh stories bar
+  renderFeed(allPosts, 'feed'); // refresh follow buttons in feed
+}
+
+// Quick follow from feed post
+function quickFollow(username, btn) {
+  if (FOLLOWING.has(username)) {
+    FOLLOWING.delete(username);
+    btn.textContent = '+ Follow';
+    btn.style.color = '';
+    toast(`Unfollowed @${username}`, '');
+  } else {
+    FOLLOWING.add(username);
+    btn.textContent = 'Following';
+    btn.style.color = 'var(--muted)';
+    toast(`Following @${username} ✦`, 'ok');
+  }
+  saveFollowing();
+  buildStories(allPosts);
+}
+
+/* ── Stories ── */
+function buildStories(posts) {
+  const row = q('stories-row');
+  const myAv   = localStorage.getItem(`nb_av_${CU?.username}`) || (CU?.avatar || dicebear(CU?.username||'you'));
+  const myName  = CU ? (CU.display_name||CU.username) : 'You';
+  const myStory = STORIES.find(s => s.username === CU?.username);
+  const myRingClass = myStory ? 'unseen' : 'seen';
+
+  // Own story slot always first
+  let html = `<div class="story-item" onclick="openStoryModal()">
+    <div class="story-ring ${myRingClass}">
+      <div class="story-inner">
+        ${myStory ? `<img src="${myAv}" alt=""/>` : `<div class="story-add">+</div>`}
+      </div>
+    </div>
+    <div class="story-name me">${esc(myName.split(' ')[0])}</div>
+  </div>`;
+
+  // Only show stories from people the current user follows
+  const seen = new Set([CU?.username]);
+  (posts || allPosts || []).forEach(p => {
+    if (seen.has(p.username) || seen.size > 7) return;
+    if (!FOLLOWING.has(p.username)) return; // only followed users
+    seen.add(p.username);
+    const av = p.avatar || dicebear(p.username);
+    const userStory = STORIES.find(s => s.username === p.username);
+    const ringClass = userStory ? 'unseen' : 'seen';
+    html += `<div class="story-item" onclick="${userStory ? `viewStory('${p.username}')` : `openUserProfile('${p.username}')`}">
+      <div class="story-ring ${ringClass}">
+        <div class="story-inner"><img src="${av}" alt=""/></div>
+      </div>
+      <div class="story-name">${esc((p.display_name||p.username).split(' ')[0])}</div>
+    </div>`;
+  });
+
+  // If following no one yet, show a hint
+  if (FOLLOWING.size === 0) {
+    html += `<div class="story-item" style="opacity:.5">
+      <div class="story-ring seen"><div class="story-inner" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px">👥</div></div>
+      <div class="story-name">Follow users</div>
+    </div>`;
+  }
+  row.innerHTML = html;
+}
+
+/* ── Story Create ── */
+let storyMediaFile = null;
+let storyMediaKind = null;
+
+function openStoryModal() {
+  q('story-modal').style.display = 'flex';
+  lucide.createIcons();
+}
+function closeStoryModal() {
+  q('story-modal').style.display = 'none';
+  clearStoryMedia();
+  q('story-text-inp').value = '';
+  q('story-text-overlay').textContent = '';
+  q('story-text-row').classList.remove('show');
+}
+function handleStoryMedia(inp, kind) {
+  const f = inp.files[0]; if (!f) return;
+  storyMediaFile = f; storyMediaKind = kind;
+  const url = URL.createObjectURL(f);
+  q('story-placeholder').style.display = 'none';
+  if (kind === 'image') {
+    q('story-preview-img').src = url;
+    q('story-preview-img').style.display = 'block';
+    q('story-preview-vid').style.display = 'none';
+  } else {
+    q('story-preview-vid').src = url;
+    q('story-preview-vid').style.display = 'block';
+    q('story-preview-img').style.display = 'none';
+  }
+}
+function clearStoryMedia() {
+  storyMediaFile = null; storyMediaKind = null;
+  q('story-preview-img').style.display = 'none';
+  q('story-preview-vid').style.display = 'none';
+  q('story-placeholder').style.display = 'flex';
+  q('story-img-inp').value = '';
+  q('story-vid-inp').value = '';
+}
+function toggleStoryText() {
+  q('story-text-row').classList.toggle('show');
+  if (q('story-text-row').classList.contains('show')) q('story-text-inp').focus();
+}
+function updateStoryTextOverlay() {
+  q('story-text-overlay').textContent = q('story-text-inp').value;
+}
+async function publishStory() {
+  const text = q('story-text-inp').value.trim();
+  if (!storyMediaFile && !text) { toast('Add a photo, video or text first','err'); return; }
+  const btn = q('story-post-btn');
+  btn.disabled = true; btn.textContent = 'Sharing…';
+  let media_url = null;
+  // Upload media if present
+  if (storyMediaFile) {
+    const fd = new FormData();
+    fd.append('text', ''); fd.append('user_id', CU.id);
+    fd.append('media', storyMediaFile);
+    try {
+      const r = await fetch('/api/posts', {method:'POST', body:fd});
+      const d = await r.json();
+      media_url = d.media_url;
+      // Delete the ghost post — story only
+      if (d.id) await fetch(`/api/posts/${d.id}`, {method:'DELETE', headers:{'Content-Type':'application/json'}, body:JSON.stringify({user_id:CU.id})});
+    } catch(e) {}
+  }
+  // Save story to localStorage (in-browser, per-user)
+  const story = {
+    username: CU.username,
+    display_name: CU.display_name || CU.username,
+    avatar: localStorage.getItem(`nb_av_${CU.username}`) || CU.avatar || dicebear(CU.username),
+    media_url,
+    media_kind: storyMediaKind,
+    text,
+    created_at: new Date().toISOString(),
+  };
+  STORIES = STORIES.filter(s => s.username !== CU.username);
+  STORIES.push(story);
+  localStorage.setItem('nb_stories', JSON.stringify(STORIES));
+  btn.disabled = false; btn.textContent = 'Share Story →';
+  closeStoryModal();
+  buildStories(allPosts);
+  toast('Story shared! ✦', 'ok');
+}
+
+/* ── Story Viewer ── */
+let svStories = [];
+let svIndex  = 0;
+let svTimer  = null;
+
+function viewStory(username) {
+  const s = STORIES.find(st => st.username === username);
+  if (!s) return;
+  svStories = [s]; svIndex = 0;
+  openStoryViewer();
+}
+function openStoryViewer() {
+  if (!svStories.length) return;
+  q('story-viewer').style.display = 'flex';
+  renderStoryFrame();
+  lucide.createIcons();
+}
+function closeStoryViewer() {
+  q('story-viewer').style.display = 'none';
+  clearTimeout(svTimer);
+  q('sv-vid').pause(); q('sv-vid').src = '';
+}
+function renderStoryFrame() {
+  const s = svStories[svIndex];
+  if (!s) { closeStoryViewer(); return; }
+  // Header
+  q('sv-av').src = s.avatar || dicebear(s.username);
+  q('sv-name').textContent = s.display_name || s.username;
+  q('sv-time').textContent = timeAgo(s.created_at.replace('Z',''));
+  // Media
+  q('sv-img').style.display = 'none';
+  q('sv-vid').style.display = 'none';
+  q('sv-text-bg').style.display = 'none';
+  q('sv-overlay-text').style.display = 'none';
+  q('sv-vid').pause();
+  if (s.media_url && s.media_kind === 'video') {
+    q('sv-vid').src = s.media_url;
+    q('sv-vid').style.display = 'block';
+    q('sv-vid').play();
+  } else if (s.media_url) {
+    q('sv-img').src = s.media_url;
+    q('sv-img').style.display = 'block';
+  } else {
+    q('sv-text-bg').style.display = 'flex';
+    q('sv-text-content').textContent = s.text;
+  }
+  // Overlay text on media
+  if (s.text && s.media_url) {
+    q('sv-overlay-text').textContent = s.text;
+    q('sv-overlay-text').style.display = 'block';
+  }
+  // Progress bar
+  q('sv-progress').innerHTML = svStories.map((_, i) =>
+    `<div class="story-prog-bar"><div class="story-prog-fill" id="spf-${i}" style="width:${i<svIndex?'100':i===svIndex?'0':'0'}%"></div></div>`
+  ).join('');
+  // Animate progress
+  clearTimeout(svTimer);
+  const dur = (s.media_kind==='video') ? 15000 : 5000;
+  const fill = document.getElementById(`spf-${svIndex}`);
+  if (fill) { fill.style.transition = `width ${dur}ms linear`; setTimeout(()=>fill.style.width='100%', 50); }
+  svTimer = setTimeout(() => storyViewerNav(1), dur);
+}
+function storyViewerNav(dir) {
+  clearTimeout(svTimer);
+  svIndex += dir;
+  if (svIndex < 0) { closeStoryViewer(); return; }
+  if (svIndex >= svStories.length) { closeStoryViewer(); return; }
+  renderStoryFrame();
+}
+
+/* ── Mobile FAB + Compose ── */
+let mobSelFile = null;
+
+function openMobCompose() {
+  const av = localStorage.getItem(`nb_av_${CU?.username}`) || CU?.avatar || dicebear(CU?.username||'anon');
+  q('mob-compose-av').src = av;
+  q('mob-compose-modal').style.display = 'flex';
+  setTimeout(() => q('mob-ta').focus(), 100);
+  lucide.createIcons();
+}
+function closeMobCompose() {
+  q('mob-compose-modal').style.display = 'none';
+  q('mob-ta').value = '';
+  removeMobMedia();
+}
+function previewMobFile(inp) {
+  const f = inp.files[0]; if (!f) return;
+  mobSelFile = f;
+  const url = URL.createObjectURL(f);
+  const pm = q('mob-preview-media');
+  if (f.type.startsWith('video/')) pm.innerHTML = `<video src="${url}" controls style="width:100%;max-height:200px;display:block"></video>`;
+  else pm.innerHTML = `<img src="${url}" style="width:100%;max-height:200px;object-fit:cover"/>`;
+  q('mob-preview').style.display = 'block';
+  lucide.createIcons();
+}
+function removeMobMedia() {
+  mobSelFile = null;
+  q('mob-preview').style.display = 'none';
+  q('mob-preview-media').innerHTML = '';
+  q('mob-img-inp').value = ''; q('mob-vid-inp').value = '';
+}
+async function submitMobPost() {
+  const text = q('mob-ta').value.trim();
+  if (!text && !mobSelFile) return;
+  const btn = q('mob-post-btn');
+  btn.disabled = true; btn.textContent = 'Posting…';
+  const fd = new FormData();
+  fd.append('text', text); fd.append('user_id', CU.id);
+  if (mobSelFile) fd.append('media', mobSelFile);
+  try {
+    const r = await fetch('/api/posts', {method:'POST', body:fd});
+    if (r.ok) {
+      closeMobCompose();
+      toast('Post published! ✦','ok');
+      loadPosts();
+    } else {
+      const e = await r.json(); toast(e.error||'Failed','err');
+    }
+  } catch(e) { toast('Network error','err'); }
+  btn.disabled = false; btn.textContent = 'Post';
+}
+
+/* ── Explore Grid ── */
+function renderExploreGrid(posts, mode='all') {
+  const grid = q('explore-grid');
+  if (!posts?.length) {
+    grid.innerHTML = '<div class="empty" style="column-span:all"><div class="empty-ico">🔭</div><p>Nothing to explore yet</p><span>Post something!</span></div>';
+    return;
+  }
+  const imgPosts = posts.filter(p => p.media_url && p.media_kind!=='video');
+  const txtPosts = posts.filter(p => p.text && !p.media_url);
+  let html = '';
+  posts.forEach((p, i) => {
+    const av = p.avatar || dicebear(p.username);
+    if (p.media_url && p.media_kind !== 'video') {
+      html += `<div class="grid-item">
+        <img src="${p.media_url}" alt="" style="height:${150+((i*37)%120)}px;object-fit:cover" loading="lazy"/>
+        <div class="grid-item-info">
+          <div class="grid-item-av"><img src="${av}" alt=""/></div>
+          <div class="grid-item-name">@${esc(p.username)}</div>
+        </div>
+      </div>`;
+    } else if (p.text) {
+      html += `<div class="grid-text-card">
+        <div class="grid-text-content">${esc(p.text.slice(0,120))}${p.text.length>120?'…':''}</div>
+        <div class="grid-text-author">
+          <div class="grid-text-av"><img src="${av}" alt=""/></div>
+          <div class="grid-text-name">@${esc(p.username)}</div>
+        </div>
+      </div>`;
+    }
+  });
+  grid.innerHTML = html || '<div class="empty" style="column-span:all"><p>No results</p></div>';
+}
+
+/* ── Profile ── */
+async function loadProfilePage() {
+  if (!CU) return;
+  try {
+    const r = await fetch(`/api/users/${CU.username}`);
+    const u = await r.json();
+    const localAv = localStorage.getItem(`nb_av_${CU.username}`);
+    const localBn = localStorage.getItem(`nb_bn_${CU.username}`);
+    const av = localAv || u.avatar || dicebear(CU.username);
+    const bn = localBn || u.banner || '';
+    q('profile-avatar').src = av;
+    q('ep-av-preview').src = av;
+    if (bn) { q('profile-banner-img').src = bn; q('profile-banner-img').style.display = 'block'; }
+    q('prof-dn').textContent = u.display_name || u.username;
+    q('prof-handle').textContent = '@' + u.username;
+    q('prof-bio').textContent = u.bio || '';
+    // Tags
+    const tags = (u.tags || '').split(',').map(s=>s.trim()).filter(Boolean);
+    q('prof-tags').innerHTML = tags.map(t=>`<span class="profile-tag">${esc(t)}</span>`).join('');
+    // Meta
+    let meta = '';
+    if (u.location) meta += `<div class="profile-meta-item"><i data-lucide="map-pin"></i> ${esc(u.location)}</div>`;
+    if (u.website) meta += `<div class="profile-meta-item"><i data-lucide="link-2"></i> <a href="${esc(u.website)}" target="_blank">${esc(u.website.replace(/^https?:\/\//,''))}</a></div>`;
+    if (u.created_at) meta += `<div class="profile-meta-item"><i data-lucide="calendar"></i> Joined ${new Date(u.created_at).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</div>`;
+    q('prof-meta').innerHTML = meta;
+    q('prof-stats').innerHTML = `
+      <div class="p-stat"><strong>${u.posts_count||0}</strong> Posts</div>
+      <div class="p-stat"><strong>${u.followers_count||0}</strong> Followers</div>
+      <div class="p-stat"><strong>${u.following_count||0}</strong> Following</div>`;
+    lucide.createIcons();
+    loadProfilePosts('posts');
+  } catch(e) { console.error(e); }
+}
+
+async function loadProfilePosts(tab) {
+  curProfTab = tab || curProfTab;
+  const feed = q('profile-feed');
+  const photos = q('prof-photos-section');
+  feed.innerHTML = '<div class="spinner"><div class="spin"></div> Loading…</div>';
+  photos.style.display = 'none';
+  const ep = curProfTab==='liked'
+    ? `/api/users/${CU.username}/liked?user_id=${CU.id}`
+    : `/api/users/${CU.username}/posts?user_id=${CU.id}`;
+  try {
+    const r = await fetch(ep);
+    const posts = await r.json();
+    if (curProfTab === 'media') {
+      const imgPosts = posts.filter(p => p.media_url);
+      photos.style.display = 'block';
+      feed.innerHTML = '';
+      q('prof-photos-grid').innerHTML = imgPosts.slice(0,9).map((p,i) => `
+        <div class="photo-thumb">
+          <img src="${p.media_url}" alt="" loading="lazy"/>
+          ${i===8&&imgPosts.length>9?`<div class="photo-thumb-more">+${imgPosts.length-8}</div>`:''}
+        </div>`).join('');
+      lucide.createIcons();
+    } else {
+      renderFeed(posts, 'profile-feed');
+    }
+  } catch(e) {}
+}
+
+function switchProfTab(tab, btn) {
+  curProfTab = tab;
+  document.querySelectorAll('#page-profile .f-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  loadProfilePosts(tab);
+}
+
+/* ── Edit Profile ── */
+function showEdit() {
+  if (!CU) return;
+  q('ep-dn').value = CU.display_name || '';
+  q('ep-bio').value = CU.bio || '';
+  q('ep-loc').value = CU.location || '';
+  q('ep-web').value = CU.website || '';
+  q('ep-tags').value = CU.tags || '';
+  // Load banner/avatar previews
+  const localAv = localStorage.getItem(`nb_av_${CU.username}`);
+  const localBn = localStorage.getItem(`nb_bn_${CU.username}`);
+  q('ep-av-preview').src = localAv || CU.avatar || dicebear(CU.username);
+  if (localBn || CU.banner) {
+    const b = q('ep-banner-wrap');
+    let img = b.querySelector('img');
+    img.src = localBn || CU.banner; img.style.display = 'block';
+    b.querySelector('.ep-banner-hint').style.display = 'none';
+  }
+  q('edit-modal').style.display = 'flex';
+  lucide.createIcons();
+}
+
+function hideEdit() { q('edit-modal').style.display = 'none'; epBannerFile = null; epAvatarFile = null; }
+
+function handleEpBanner(inp) {
+  const f = inp.files[0]; if(!f) return;
+  epBannerFile = f;
+  const url = URL.createObjectURL(f);
+  const img = q('ep-banner-wrap').querySelector('img');
+  img.src = url; img.style.display = 'block';
+  q('ep-banner-hint').style.display = 'none';
+  // Also store locally
+  const reader = new FileReader();
+  reader.onload = e => { localStorage.setItem(`nb_bn_${CU.username}`, e.target.result); q('profile-banner-img').src = e.target.result; q('profile-banner-img').style.display='block'; };
+  reader.readAsDataURL(f);
+}
+
+function handleEpAvatar(inp) {
+  const f = inp.files[0]; if(!f) return;
+  epAvatarFile = f;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const url = e.target.result;
+    localStorage.setItem(`nb_av_${CU.username}`, url);
+    q('ep-av-preview').src = url;
+    q('profile-avatar').src = url;
+    q('sb-avatar').src = url;
+    q('compose-av').src = url;
+  };
+  reader.readAsDataURL(f);
+}
+
+// Banner upload from profile page directly
+function handleBannerUpload(inp) {
+  const f = inp.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    localStorage.setItem(`nb_bn_${CU.username}`, e.target.result);
+    q('profile-banner-img').src = e.target.result;
+    q('profile-banner-img').style.display = 'block';
+    toast('Banner updated!','ok');
+  };
+  reader.readAsDataURL(f);
+}
+
+// Avatar upload from profile page directly
+function handleAvatarUpload(inp) {
+  const f = inp.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const url = e.target.result;
+    localStorage.setItem(`nb_av_${CU.username}`, url);
+    q('profile-avatar').src = url;
+    q('sb-avatar').src = url;
+    q('compose-av').src = url;
+    // Send to backend
+    const fd = new FormData(); fd.append('avatar', f);
+    fetch(`/api/users/${CU.username}/avatar`, {method:'POST', body:fd}).catch(()=>{});
+    toast('Profile photo updated!','ok');
+  };
+  reader.readAsDataURL(f);
+}
+
+async function saveProfile() {
+  const body = {
+    display_name: q('ep-dn').value.trim(),
+    bio: q('ep-bio').value.trim(),
+    location: q('ep-loc').value.trim(),
+    website: q('ep-web').value.trim(),
+    tags: q('ep-tags').value.trim(),
+  };
+  try {
+    const r = await fetch(`/api/users/${CU.username}/edit`, {
+      method:'PUT', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(body)
+    });
+    const d = await r.json();
+    if (!r.ok) { q('ep-err').textContent = d.error; q('ep-err').style.display = 'block'; return; }
+    CU = {...CU, ...body};
+    localStorage.setItem('nb_user', JSON.stringify(CU));
+    refreshUI(); hideEdit(); toast('Profile updated! ✦','ok'); loadProfilePage();
+  } catch(e) { toast('Failed to save','err'); }
+}
+
+/* ── Helpers ── */
+function q(id) { return document.getElementById(id); }
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function timeAgo(iso) {
+  const d = Math.floor((Date.now() - new Date(iso+'Z').getTime())/1000);
+  if (d<60) return `${d}s`; if (d<3600) return `${Math.floor(d/60)}m`;
+  if (d<86400) return `${Math.floor(d/3600)}h`; return `${Math.floor(d/86400)}d`;
+}
+function dicebear(seed) { return `https://api.dicebear.com/7.x/thumbs/svg?seed=${encodeURIComponent(seed||'anon')}`; }
+function toast(msg, type='') {
+  const t = q('toast'); t.textContent = msg; t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 2800);
+}
+
+/* ── Keyboard shortcuts ── */
+document.addEventListener('keydown', e => {
+  if (e.target.id==='login-u' && e.key==='Enter') doLogin();
+  if (e.target.id==='reg-u' && e.key==='Enter') doRegister();
+  if (e.key==='Escape') {
+    hideEdit();
+    closeStoryModal();
+    closeStoryViewer();
+    closeMobCompose();
+    q('op-overlay').style.display = 'none';
+  }
+});
+
+// Auto-refresh every 30s when on home
+setInterval(() => { if (curPage==='home') loadPosts(); }, 30000);
+</script>
+</body>
+</html>
